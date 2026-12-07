@@ -57,8 +57,22 @@
           sing-box-static = sing-box-packages.sing-box.overrideAttrs (old: {
             tags = builtins.filter (t: t != "with_naive_outbound" && t != "with_purego") old.tags;
             postInstall = "";
-            ldflags = old.ldflags ++ [ "-s" "-w" ];
+            ldflags = old.ldflags ++ [
+              "-s"
+              "-w"
+            ];
           });
+          # Slim static build for flash-constrained routers.
+          sing-box-slim = sing-box-static.overrideAttrs {
+            tags = [
+              "with_gvisor"
+              "with_quic"
+              "with_utls"
+              "with_clash_api"
+              "badlinkname"
+              "tfogo_checklinkname0"
+            ];
+          };
         in
         {
           packages =
@@ -71,6 +85,7 @@
               inherit sing-box-bundle;
               inherit sing-box-appimage;
               inherit sing-box-static;
+              inherit sing-box-slim;
             };
           formatter = pkgs.nixfmt;
           devShell = pkgs.mkShellNoCC {
