@@ -1,5 +1,5 @@
 import ../package.nix {
-  version = "1.15.0-beta.6";
-  hash = "sha256-Ip5U1YA9iCdkSCNmJDlhc6LooNEf0C2hUcZ+Wi4S5Po=";
-  vendorHash = "sha256-oKdWdaGDSC57JXlOAqc7kHuy/hK4239iKqJHIUpgq4s=";
+  version = "1.15.0-beta.7";
+  hash = "sha256-K5PWDrN845BWNgpkOM5adPvnraOAjLHTvDvY1Fgds4o=";
+  vendorHash = "sha256-BWZnW5RvgWmIo2SMJ5B2RNGZjsuxCLChi/Cy5oFwLlU=";
 }
